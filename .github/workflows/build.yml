@@ -33,10 +33,10 @@ jobs:
         run: unzip -o The_Little_Mona_Android_Project-1.zip -d project
 
       - name: Build APK
-        working-directory: project/tlm
+        working-directory: project/TheLittleMonaAndroid
         run: gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: The-Little-Mona-APK
-          path: project/tlm/app/build/outputs/apk/debug/app-debug.apk
+          path: project/TheLittleMonaAndroid/app/build/outputs/apk/debug/app-debug.apk
