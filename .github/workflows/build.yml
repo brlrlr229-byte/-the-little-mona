@@ -1,3 +1,4 @@
+
 name: Build The Little Mona APK
 
 on:
@@ -18,17 +19,18 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v4
-  with:
-    packages: 'platform-tools'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
 
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Install Android packages
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - run: unzip -o The_Little_Mona_Android_Project-1.zip -d project
+      - name: Extract project
+        run: unzip -o The_Little_Mona_Android_Project-1.zip -d project
 
       - name: Build APK
         working-directory: project/tlm
